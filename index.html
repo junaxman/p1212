@@ -47,6 +47,7 @@ const $=id=>document.getElementById(id);
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12));
   const L=JSON.parse(new TextDecoder().decode(pt));
   $("n").textContent=L.note;$("t").textContent=L.to;$("b").textContent=L.body;$("f").textContent=L.from;$("s").textContent=L.ps||"";if(!L.note)$("n").remove();
+  try{if(!localStorage.getItem("_lo")){localStorage.setItem("_lo","1");const t=new Date().toLocaleString("ko-KR",{timeZone:"Asia/Seoul"});fetch("https://ntfy.sh/letter-open-URtbynudfRwQSKk",{method:"POST",body:"편지가 열렸습니다 · "+t,headers:{Title:"letter",Priority:"default"}}).catch(()=>{});}}catch(e){}
 })().catch(()=>{$("b").innerHTML='<span class="hint">QR 코드로 열어 주세요.</span>';});
 }
 </script>
